@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TonTech Games — small, sharp tools and games for iOS and Android. Procedural, offline-capable, and built with care." />
+  <title>TonTech — Games &amp; Tools</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0D1117;
+      color: #E6EDF3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #FFD400;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid #30363D;
+      padding: 18px 0;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #FFD400;
+      letter-spacing: 0.01em;
+    }
+
+    nav a {
+      color: #E6EDF3;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-left: 16px;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: none;
+      color: #FFD400;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 800;
+      color: #FFD400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+      font-weight: 600;
+      color: #E6EDF3;
+      margin-bottom: 14px;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: #8B949E;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── Apps ── */
+    .apps {
+      padding: 64px 0;
+    }
+
+    .apps h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: #FFD400;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .apps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .app-card {
+      background-color: #161B22;
+      border: 1px solid #30363D;
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .app-card:hover {
+      border-color: #FFD400;
+      transform: translateY(-2px);
+    }
+
+    .app-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 84px;
+      height: 84px;
+      background-color: rgba(255, 212, 0, 0.12);
+      border-radius: 18px;
+      font-size: 44px;
+      margin-bottom: 22px;
+      line-height: 1;
+    }
+
+    .app-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #E6EDF3;
+      margin-bottom: 6px;
+    }
+
+    .app-card .app-tag {
+      font-size: 0.85rem;
+      color: #FFD400;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .app-card p {
+      font-size: 0.95rem;
+      color: #8B949E;
+      line-height: 1.65;
+      margin-bottom: 24px;
+      flex: 1 1 auto;
+    }
+
+    .app-card .app-link {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #FFD400;
+      color: #0D1117;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 10px;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease;
+    }
+
+    .app-card .app-link:hover {
+      background-color: #FFE033;
+      text-decoration: none;
+    }
+
+    /* ── About ── */
+    .about {
+      padding: 64px 0 80px;
+      border-top: 1px solid #30363D;
+    }
+
+    .about h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: #FFD400;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .about p {
+      max-width: 640px;
+      margin: 0 auto 14px;
+      font-size: 1rem;
+      color: #C9D1D9;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .about p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about a {
+      color: #FFD400;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background-color: #161B22;
+      border-top: 1px solid #30363D;
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.88rem;
+      color: #8B949E;
+      margin-bottom: 6px;
+    }
+
+    footer p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer a {
+      color: #8B949E;
+    }
+
+    footer a:hover {
+      color: #FFD400;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="site-name">TonTech</span>
+      <nav>
+        <a href="#apps">Apps</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>TonTech</h1>
+        <p class="tagline">Sharp tools. Sharper games.</p>
+        <p class="subtitle">Small, well-crafted apps for iOS and Android. Procedural, offline-capable, and built with the care of a single team.</p>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="apps" id="apps">
+      <div class="container">
+        <h2>Our Apps</h2>
+        <div class="apps-grid">
+
+          <div class="app-card">
+            <div class="app-icon">🎮</div>
+            <span class="app-tag">Game · Real-Time Strategy</span>
+            <h3>Tech Empires</h3>
+            <p>Real-time strategy where hi-tech companies battle for compute and power. Build a tech empire, grow your team, and outcompete rivals across the global market.</p>
+            <a href="https://tontechco.github.io/tech-empires/" class="app-link">Learn More →</a>
+          </div>
+
+          <div class="app-card">
+            <div class="app-icon">🔦</div>
+            <span class="app-tag">Utility · Pocket Toolkit</span>
+            <h3>RGB Light, Level &amp; AI Analyzer</h3>
+            <p>Four essential tools in one app — flashlight, compass, spirit level, and an AI-powered magnifier that sees, reads, and understands images.</p>
+            <a href="https://tontechco.github.io/toolbox/" class="app-link">Learn More →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>TonTech makes small, sharp apps. Each one does a few things well — no bloat, no accounts, no telemetry beyond what's required for ad serving.</p>
+        <p>Got an idea or a bug report? <a href="mailto:info@tontech.co">info@tontech.co</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 TonTech</p>
+      <p><a href="mailto:info@tontech.co">info@tontech.co</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
